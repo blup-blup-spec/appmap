@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Interactive Flowchart Tool</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2b7cee",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101822",
+                        "surface-dark": "#18232e",
+                        "surface-light": "#ffffff",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom Grid Pattern for the Canvas */
+        .bg-grid-pattern {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 overflow-hidden h-screen flex flex-col">
+<!-- Top App Bar -->
+<header class="flex items-center justify-between px-4 py-3 bg-surface-light dark:bg-surface-dark border-b border-slate-200 dark:border-slate-800 shrink-0 z-20">
+<button class="flex items-center justify-center size-10 text-slate-500 dark:text-slate-400 hover:text-primary dark:hover:text-primary transition-colors rounded-full hover:bg-slate-100 dark:hover:bg-slate-800">
+<span class="material-symbols-outlined text-2xl">arrow_back</span>
+</button>
+<h1 class="text-lg font-bold text-center flex-1 truncate px-4">Diagnosis Flow: Patient #402</h1>
+<button class="text-primary font-semibold text-sm px-3 py-1.5 rounded-lg hover:bg-primary/10 transition-colors">
+            Save
+        </button>
+</header>
+<!-- Toolbar -->
+<div class="flex items-center justify-between px-4 py-2 bg-surface-light dark:bg-surface-dark border-b border-slate-200 dark:border-slate-800 shrink-0 z-10 overflow-x-auto gap-2">
+<div class="flex gap-1 items-center">
+<button aria-label="Add Node" class="p-2 text-slate-500 dark:text-slate-400 hover:text-primary hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors">
+<span class="material-symbols-outlined">add_box</span>
+</button>
+<button aria-label="Delete Node" class="p-2 text-slate-500 dark:text-slate-400 hover:text-primary hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+<div class="w-px h-6 bg-slate-300 dark:bg-slate-700 mx-1"></div>
+<button aria-label="Draw" class="p-2 text-slate-500 dark:text-slate-400 hover:text-primary hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors">
+<span class="material-symbols-outlined">draw</span>
+</button>
+<button aria-label="Text Tool" class="p-2 text-primary bg-primary/10 rounded-lg transition-colors">
+<span class="material-symbols-outlined">title</span>
+</button>
+<button aria-label="Connect" class="p-2 text-slate-500 dark:text-slate-400 hover:text-primary hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors">
+<span class="material-symbols-outlined">timeline</span>
+</button>
+</div>
+<button class="flex items-center gap-2 px-3 py-1.5 bg-primary hover:bg-blue-600 text-white rounded-lg text-sm font-medium transition-colors shadow-lg shadow-primary/20 shrink-0">
+<span class="material-symbols-outlined text-lg">smart_toy</span>
+<span class="hidden sm:inline">AI Suggest</span>
+</button>
+</div>
+<!-- Main Canvas Area -->
+<main class="relative flex-1 overflow-hidden bg-background-light dark:bg-background-dark bg-grid-pattern touch-pan-x touch-pan-y cursor-grab active:cursor-grabbing">
+<!-- Background decorative text/watermark if empty, mostly hidden by nodes -->
+<div class="absolute inset-0 flex items-center justify-center opacity-5 pointer-events-none">
+<span class="text-6xl font-bold text-slate-500">CANVAS</span>
+</div>
+<!-- Connection Lines (Simulated with SVG) -->
+<svg class="absolute inset-0 pointer-events-none w-full h-full z-0 overflow-visible">
+<!-- Line from Start to Symptom -->
+<path d="M180,100 C180,140 180,140 180,170" fill="none" marker-end="url(#arrowhead)" stroke="#475569" stroke-width="2"></path>
+<!-- Line from Symptom to Decision -->
+<path d="M180,240 C180,270 180,270 180,300" fill="none" marker-end="url(#arrowhead)" stroke="#475569" stroke-width="2"></path>
+<!-- Line from Decision to Yes -->
+<path d="M130,340 C80,340 80,380 80,410" fill="none" marker-end="url(#arrowhead)" stroke="#475569" stroke-width="2"></path>
+<!-- Line from Decision to No -->
+<path d="M230,340 C280,340 280,380 280,410" fill="none" marker-end="url(#arrowhead)" stroke="#475569" stroke-width="2"></path>
+<defs>
+<marker id="arrowhead" markerheight="7" markerwidth="10" orient="auto" refx="9" refy="3.5">
+<polygon fill="#475569" points="0 0, 10 3.5, 0 7"></polygon>
+</marker>
+</defs>
+</svg>
+<!-- Node 1: Start -->
+<div class="absolute top-[40px] left-1/2 -translate-x-1/2 w-48 z-10">
+<div class="bg-surface-light dark:bg-surface-dark border-2 border-primary rounded-full p-3 shadow-lg flex items-center justify-center group cursor-pointer hover:scale-105 transition-transform">
+<span class="text-sm font-semibold text-primary">Patient Intake</span>
+<!-- Handle -->
+<div class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 size-3 bg-white border-2 border-primary rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+</div>
+<!-- Node 2: Process -->
+<div class="absolute top-[170px] left-1/2 -translate-x-1/2 w-56 z-10">
+<div class="bg-surface-light dark:bg-surface-dark border border-slate-200 dark:border-slate-700 rounded-lg p-4 shadow-md group cursor-pointer hover:border-primary transition-colors">
+<div class="flex items-center justify-between mb-1">
+<span class="text-xs uppercase text-slate-500 font-bold tracking-wider">Symptom</span>
+<span class="material-symbols-outlined text-slate-400 text-sm">more_horiz</span>
+</div>
+<p class="text-sm font-medium text-slate-900 dark:text-slate-100">Acute Abdominal Pain</p>
+<!-- Handles -->
+<div class="absolute -top-1.5 left-1/2 -translate-x-1/2 size-3 bg-white border-2 border-primary rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 size-3 bg-white border-2 border-primary rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+</div>
+<!-- Node 3: Decision -->
+<div class="absolute top-[300px] left-1/2 -translate-x-1/2 w-40 h-20 z-10">
+<!-- Diamond Shape via CSS transform -->
+<div class="relative w-full h-full flex items-center justify-center group cursor-pointer">
+<div class="absolute inset-0 bg-primary/20 dark:bg-primary/10 border-2 border-primary rotate-45 rounded-lg shadow-sm group-hover:bg-primary/30 transition-colors"></div>
+<span class="relative z-10 text-xs font-bold text-center text-primary px-2">Fever &gt; 38°C?</span>
+</div>
+</div>
+<!-- Node 4: Branch Left -->
+<div class="absolute top-[410px] left-[calc(50%-100px)] -translate-x-1/2 w-48 z-10">
+<div class="bg-surface-light dark:bg-surface-dark border border-slate-200 dark:border-slate-700 rounded-lg p-3 shadow-md border-l-4 border-l-red-500">
+<p class="text-xs font-medium text-slate-900 dark:text-slate-100">Order CT Scan</p>
+<p class="text-[10px] text-slate-500 mt-1">Appendicitis Suspicion</p>
+</div>
+</div>
+<!-- Node 5: Branch Right -->
+<div class="absolute top-[410px] left-[calc(50%+100px)] -translate-x-1/2 w-48 z-10">
+<div class="bg-surface-light dark:bg-surface-dark border border-slate-200 dark:border-slate-700 rounded-lg p-3 shadow-md border-l-4 border-l-emerald-500">
+<p class="text-xs font-medium text-slate-900 dark:text-slate-100">Observe &amp; Hydrate</p>
+<p class="text-[10px] text-slate-500 mt-1">Monitor Vitals 4h</p>
+</div>
+</div>
+</main>
+<!-- Floating Action Button / Quick Add -->
+<div class="absolute bottom-24 right-6 z-20">
+<button class="flex items-center justify-center size-14 bg-primary text-white rounded-full shadow-xl shadow-primary/40 hover:bg-blue-600 transition-transform active:scale-95">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+</div>
+<!-- Bottom Controls Bar -->
+<footer class="bg-surface-light dark:bg-surface-dark border-t border-slate-200 dark:border-slate-800 px-6 py-4 shrink-0 z-20">
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4 max-w-4xl mx-auto w-full">
+<!-- Zoom Controls -->
+<div class="flex items-center gap-4 w-full sm:w-auto">
+<span class="text-xs font-semibold text-slate-500 uppercase tracking-wide min-w-[80px]">Zoom 100%</span>
+<div class="flex items-center gap-3 flex-1 sm:flex-initial bg-slate-100 dark:bg-slate-900 rounded-full px-3 py-1">
+<button class="text-slate-500 hover:text-slate-900 dark:hover:text-slate-100">
+<span class="material-symbols-outlined text-base">remove</span>
+</button>
+<!-- Slider Track -->
+<div class="relative h-1 w-24 bg-slate-300 dark:bg-slate-700 rounded-full">
+<div class="absolute left-0 top-0 h-full w-1/2 bg-primary rounded-full"></div>
+<div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 size-3 bg-white shadow rounded-full border border-slate-200 cursor-grab"></div>
+</div>
+<button class="text-slate-500 hover:text-slate-900 dark:hover:text-slate-100">
+<span class="material-symbols-outlined text-base">add</span>
+</button>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+<button class="flex items-center justify-center p-2 text-slate-500 dark:text-slate-400 hover:text-primary hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors" title="Fit to Screen">
+<span class="material-symbols-outlined">fit_screen</span>
+</button>
+<button class="flex items-center justify-center p-2 text-slate-500 dark:text-slate-400 hover:text-primary hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors" title="Undo">
+<span class="material-symbols-outlined">undo</span>
+</button>
+<button class="flex items-center justify-center p-2 text-slate-500 dark:text-slate-400 hover:text-primary hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors" title="Redo">
+<span class="material-symbols-outlined">redo</span>
+</button>
+</div>
+</div>
+</footer>
+</body></html>

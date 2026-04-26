@@ -1,0 +1,13 @@
+import 'dart:convert';
+import 'package:http/http.dart' as http;
+
+class AiService {
+  // REPLACE WITH YOUR NVIDIA OR GROQ API KEY
+  static const String _apiKey = 'YOUR_API_KEY_HERE';
+  static const String _baseUrl = 'https://integrate.api.nvidia.com/v1/chat/completions';
+  static const String _model = 'moonshotai/kimi-k2-instruct';
+
+  static const String _systemPrompt = '''...'''; // Full prompt in original file
+
+  // ... rest of implementation
+}

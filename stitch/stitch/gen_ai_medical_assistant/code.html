@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gen-AI Medical Assistant</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2b7cee",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101822",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for webkit browsers */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2b7cee30;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2b7cee50;
+        }
+        
+        /* iOS safe area adjustments */
+        .pb-safe {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        .pt-safe {
+            padding-top: env(safe-area-inset-top);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased overflow-hidden h-screen w-full flex flex-col">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-10 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 pt-safe">
+<div class="flex items-center justify-between px-4 py-3">
+<button class="flex items-center justify-center p-2 -ml-2 text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors rounded-full active:bg-slate-200 dark:active:bg-slate-800">
+<span class="material-symbols-outlined text-2xl">arrow_back</span>
+</button>
+<div class="flex flex-col items-center">
+<h1 class="text-base font-semibold leading-tight tracking-tight">Medical Assistant</h1>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+</span>
+<span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Online</span>
+</div>
+</div>
+<button class="flex items-center justify-center p-2 -mr-2 text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors rounded-full active:bg-slate-200 dark:active:bg-slate-800">
+<span class="material-symbols-outlined text-2xl">more_vert</span>
+</button>
+</div>
+</header>
+<!-- Chat Area -->
+<main class="flex-1 overflow-y-auto px-4 py-6 scroll-smooth" id="chat-container">
+<!-- Date Divider -->
+<div class="flex justify-center mb-6">
+<span class="text-xs font-medium text-slate-400 dark:text-slate-500 bg-slate-200/50 dark:bg-slate-800/50 px-3 py-1 rounded-full backdrop-blur-sm">Today, 9:41 AM</span>
+</div>
+<!-- AI Message -->
+<div class="flex gap-3 mb-6 animate-fade-in-up">
+<div class="flex-shrink-0 self-end">
+<div class="w-8 h-8 rounded-full bg-gradient-to-tr from-primary to-blue-400 flex items-center justify-center shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-white text-[18px]">smart_toy</span>
+</div>
+</div>
+<div class="flex flex-col gap-1 max-w-[85%]">
+<span class="text-xs text-slate-500 dark:text-slate-400 ml-1">AI Assistant</span>
+<div class="bg-white dark:bg-slate-800 p-3.5 rounded-2xl rounded-bl-sm text-sm leading-relaxed shadow-sm dark:shadow-none border border-slate-100 dark:border-slate-700/50">
+<p>Hello, I'm your AI medical assistant. How can I help you with your studies or clinical queries today?</p>
+</div>
+</div>
+</div>
+<!-- User Message -->
+<div class="flex gap-3 mb-6 justify-end animate-fade-in-up" style="animation-delay: 0.1s;">
+<div class="flex flex-col gap-1 items-end max-w-[85%]">
+<span class="text-xs text-slate-500 dark:text-slate-400 mr-1">You</span>
+<div class="bg-primary text-white p-3.5 rounded-2xl rounded-br-sm text-sm leading-relaxed shadow-md shadow-primary/10">
+<p>I need to review the treatment protocol for Type 2 Diabetes.</p>
+</div>
+<span class="text-[10px] text-slate-400 dark:text-slate-600 mr-1">Read 9:43 AM</span>
+</div>
+</div>
+<!-- AI Message with Actions -->
+<div class="flex gap-3 mb-6 animate-fade-in-up" style="animation-delay: 0.2s;">
+<div class="flex-shrink-0 self-end">
+<div class="w-8 h-8 rounded-full bg-gradient-to-tr from-primary to-blue-400 flex items-center justify-center shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-white text-[18px]">smart_toy</span>
+</div>
+</div>
+<div class="flex flex-col gap-1 max-w-[85%]">
+<span class="text-xs text-slate-500 dark:text-slate-400 ml-1">AI Assistant</span>
+<div class="bg-white dark:bg-slate-800 p-3.5 rounded-2xl rounded-bl-sm text-sm leading-relaxed shadow-sm dark:shadow-none border border-slate-100 dark:border-slate-700/50">
+<p>Certainly. The treatment for Type 2 Diabetes typically begins with lifestyle modifications and Metformin.</p>
+<p class="mt-2">Would you like a detailed flowchart or a summary of medication classes?</p>
+</div>
+<!-- Quick Actions / Suggestions -->
+<div class="flex flex-wrap gap-2 mt-1">
+<button class="flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-300 transition-colors">
+<span class="material-symbols-outlined text-[16px]">account_tree</span>
+                        Show Flowchart
+                    </button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-300 transition-colors">
+<span class="material-symbols-outlined text-[16px]">medication</span>
+                        Medication Classes
+                    </button>
+</div>
+</div>
+</div>
+<!-- User Message (Latest) -->
+<div class="flex gap-3 mb-6 justify-end animate-fade-in-up" style="animation-delay: 0.3s;">
+<div class="flex flex-col gap-1 items-end max-w-[85%]">
+<div class="bg-primary text-white p-3.5 rounded-2xl rounded-br-sm text-sm leading-relaxed shadow-md shadow-primary/10">
+<p>Flowchart please. Specifically focusing on when to add insulin.</p>
+</div>
+</div>
+</div>
+<!-- AI Typing Indicator -->
+<div class="flex gap-3 mb-4 animate-pulse">
+<div class="flex-shrink-0 self-end">
+<div class="w-8 h-8 rounded-full bg-gradient-to-tr from-primary to-blue-400 flex items-center justify-center opacity-70">
+<span class="material-symbols-outlined text-white text-[18px]">smart_toy</span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-800 p-4 rounded-2xl rounded-bl-sm border border-slate-100 dark:border-slate-700/50 flex items-center gap-1 h-10 w-16">
+<div class="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce" style="animation-delay: 0s"></div>
+<div class="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce" style="animation-delay: 0.1s"></div>
+<div class="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
+</div>
+</div>
+<!-- Spacer for bottom bar -->
+<div class="h-4"></div>
+</main>
+<!-- Bottom Input Area -->
+<footer class="bg-background-light dark:bg-background-dark border-t border-slate-200 dark:border-slate-800 p-4 pb-safe z-20">
+<div class="flex flex-col gap-3 max-w-3xl mx-auto w-full">
+<!-- Context Pills (Optional if needed for complex med queries) -->
+<!-- 
+            <div class="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
+                <span class="text-[10px] font-medium px-2 py-1 rounded bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 whitespace-nowrap border border-transparent dark:border-slate-700">Context: T2 Diabetes</span>
+                <span class="text-[10px] font-medium px-2 py-1 rounded bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 whitespace-nowrap border border-transparent dark:border-slate-700">Ref: ADA Guidelines</span>
+            </div> 
+            -->
+<div class="flex items-end gap-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-2 shadow-sm focus-within:ring-2 focus-within:ring-primary/50 focus-within:border-primary transition-all">
+<button aria-label="Attach file" class="p-2 text-slate-400 hover:text-primary dark:text-slate-500 dark:hover:text-primary transition-colors rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 flex-shrink-0">
+<span class="material-symbols-outlined text-xl">add_circle</span>
+</button>
+<textarea class="w-full bg-transparent text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 border-none focus:ring-0 px-1 py-2.5 max-h-32 min-h-[44px] resize-none overflow-y-auto leading-relaxed" placeholder="Ask about treatments, diagnosis..." rows="1"></textarea>
+<div class="flex items-center gap-1 pb-0.5">
+<button aria-label="Voice input" class="p-2 text-slate-400 hover:text-primary dark:text-slate-500 dark:hover:text-primary transition-colors rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 flex-shrink-0">
+<span class="material-symbols-outlined text-xl">mic</span>
+</button>
+<button aria-label="Send message" class="p-2 bg-primary hover:bg-blue-600 text-white rounded-xl shadow-md shadow-primary/30 transition-all active:scale-95 flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px] font-variation-settings-FILL-1">arrow_upward</span>
+</button>
+</div>
+</div>
+<p class="text-[10px] text-center text-slate-400 dark:text-slate-600">AI can make mistakes. Verify important medical information.</p>
+</div>
+</footer>
+</body></html>

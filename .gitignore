@@ -1,0 +1,38 @@
+# Root gitignore for appmap
+
+# API Keys (CRITICAL)
+medico/lib/services/ai_service.dart
+
+# Firebase Sensitive Files (CRITICAL)
+medico/lib/firebase_options.dart
+medico/android/app/google-services.json
+medico/.firebaserc
+.firebaserc
+
+# Firebase CLI
+medico/firebase.json
+medico/firestore.indexes.json
+medico/firestore.rules
+firebase.json
+firestore.indexes.json
+firestore.rules
+
+# IDE and Tooling
+.idea/
+.agent/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# Flutter/Dart
+medico/build/
+medico/.dart_tool/
+medico/.packages
+medico/.flutter-plugins
+medico/.flutter-plugins-dependencies
+medico/pubspec.lock
+
+# OS Files
+.DS_Store
+Thumbs.db
